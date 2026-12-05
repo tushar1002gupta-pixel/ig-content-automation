@@ -1,0 +1,79 @@
+# ============================================================
+# Instagram Content Automation — Configuration
+# ============================================================
+# Secrets (API keys, tokens) should NOT be committed with real values.
+# Locally: fill them in here, or export as environment variables.
+# On GitHub Actions: leave this file with placeholders and set the
+# same names as repo Secrets (Settings -> Secrets and variables ->
+# Actions). Env vars always override the values in this file.
+# See README.md for where to get every key (all free tier).
+
+niche:
+  name: "Personal Finance / Money Tips"
+  description: >
+    Faceless, voiceover-led reels and carousels teaching simple,
+    practical money lessons (saving, budgeting, small-investing
+    basics, common money mistakes) in under 30 seconds.
+  username_suggestions:
+    - thewealthnote      # recommended — short, no numbers, reads as a finance brand
+    - savesmartdaily
+    - wealthwithwhy
+  display_name: "Money Tips | Personal Finance"   # goes in the Instagram Name field (searchable)
+  bio: "Simple money lessons in 30 seconds. New reel daily."
+  language: "en"
+  voice: "en-US-GuyNeural"   # free edge-tts voice; try en-US-JennyNeural for a female voice
+
+# Public accounts in the same niche to study (posting cadence, formats,
+# hook styles, hashtag patterns). Read-only, anonymous, rate-limited —
+# never log in with your own account for this.
+competitors:
+  - "zacharyweiner"
+  - "humphreytalks"
+  - "earnyourleisure"
+
+schedule:
+  reel_per_day: 1
+  post_per_day: 1          # carousel or single image, alternates automatically
+  reel_length_seconds: 30
+  weekly_strategy_report: true   # send a Sunday performance/strategy summary
+
+content_mix:
+  # Target weekly mix the script will cycle through (see src/history.py)
+  reel_types: ["mistake", "mistake", "mistake", "howto", "howto", "trend_reaction", "story"]
+  post_types: ["carousel", "single", "carousel", "single", "carousel", "single", "carousel"]
+
+hashtags:
+  count_min: 3
+  count_max: 5
+  target_post_count_low: 10000     # aim for tags roughly in this size band
+  target_post_count_high: 200000
+  banned:          # generic tags Instagram has said don't help reach
+    - reels
+    - explore
+    - viral
+    - fyp
+    - explorepage
+    - trending
+  branded: "#thewealthnote"
+
+video:
+  resolution: "1080x1920"   # 9:16
+  fps: 30
+  voice_volume: 1.0
+  music_volume: 0.12        # ducked well under the voiceover
+  subtitle_font: "DejaVu Sans"
+  subtitle_font_size: 64
+
+telegram:
+  bot_token: "YOUR_TELEGRAM_BOT_TOKEN"     # from @BotFather — free
+  chat_id: "YOUR_TELEGRAM_CHAT_ID"         # your numeric chat id — free
+
+apis:
+  gemini_api_key: "YOUR_GEMINI_API_KEY"     # ai.google.dev — free tier
+  pexels_api_key: "YOUR_PEXELS_API_KEY"     # pexels.com/api — free
+  pixabay_api_key: "YOUR_PIXABAY_API_KEY"   # pixabay.com/api/docs — free fallback
+
+paths:
+  output_dir: "output"
+  music_dir: "assets/music"
+  data_dir: "data"
